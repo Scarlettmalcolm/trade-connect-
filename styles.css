@@ -182,3 +182,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+.journey-step {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #c7e2db;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .18s ease, padding .18s ease;
+}
+.journey-step:hover { padding-right: 8px; padding-left: 8px; background: #d3eee7; }
+.journey-step:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--gold-dark); outline-offset: 2px; border-radius: 5px; }
+.hero-scroll-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c0d0d2;
+  font: inherit;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+.hero-scroll-button:hover { color: var(--gold); }
+.hero-scroll-button:focus-visible { outline-color: var(--gold); }

@@ -40,6 +40,7 @@ const saved = new Set(readStoredArray("tradeconnect-saved", (item) => typeof ite
 const applied = new Set(readStoredArray("tradeconnect-applied", (item) => typeof item === "string" && item.length > 0));
 let showSavedOnly = false;
 let currentApplicationId = null;
+let selectedOpportunityId = null;
 let toastTimeout;
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -104,7 +105,7 @@ function updateDashboard() {
     <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · ${escapeHTML(item.location)}</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "View →"}</button></div>`).join("") :
     '<div class="saved-empty">Your saved opportunities will show up here.<br>Save something that catches your eye.</div>';
   document.querySelector("#student-application-list").innerHTML = appliedItems.length ? appliedItems.map((item) => `
-    <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
+    <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-review="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
     '<div class="saved-empty">Practice applications you submit will appear here.<br>Nothing is sent to a real business.</div>';
 }
 
@@ -133,12 +134,20 @@ function toggleSaved(id) {
   document.querySelector("#featured-list").innerHTML = opportunities.slice(0, 3).map(opportunityCard).join("");
 }
 
-function openApplication(id) {
+function openApplication(id, { review = false } = {}) {
   const item = opportunities.find((opportunity) => opportunity.id === id);
   if (!item) return;
   currentApplicationId = id;
+  selectedOpportunityId = id;
   document.querySelector("#apply-title").textContent = item.title;
-  document.querySelector("#apply-description").textContent = `${item.business} · ${item.location}. ${item.description}`;
+  document.querySelector("#apply-description").textContent = review
+    ? `${item.business} · ${item.location}. Your practice application is recorded for this fictional opportunity.`
+    : `${item.business} · ${item.location}. ${item.description}`;
+  const submitButton = document.querySelector("#send-application");
+  submitButton.disabled = review;
+  submitButton.innerHTML = review
+    ? "Practice application recorded ✓"
+    : 'Simulate practice application <span>→</span>';
   document.querySelector("#apply-dialog").showModal();
 }
 
@@ -169,6 +178,30 @@ function renderLocationOptions() {
 document.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) showView(viewButton.dataset.view);
+  const scrollButton = event.target.closest("[data-scroll-target]");
+  if (scrollButton) document.getElementById(scrollButton.dataset.scrollTarget)?.scrollIntoView({ behavior: "smooth" });
+  const journeyButton = event.target.closest("[data-journey-action]");
+  if (journeyButton) {
+    if (journeyButton.dataset.journeyAction === "browse") {
+      showView("opportunities");
+    } else if (journeyButton.dataset.journeyAction === "apply") {
+      if (selectedOpportunityId) {
+        openApplication(selectedOpportunityId);
+      } else {
+        showView("opportunities");
+        showToast("Choose an opportunity first, then come back to send a note.");
+      }
+    } else if (journeyButton.dataset.journeyAction === "applications") {
+      showView("student");
+      const applications = document.querySelector("#student-applications");
+      requestAnimationFrame(() => {
+        applications.scrollIntoView({ behavior: "smooth", block: "start" });
+        applications.focus({ preventScroll: true });
+      });
+    }
+  }
+  const reviewButton = event.target.closest("[data-review]");
+  if (reviewButton) openApplication(reviewButton.dataset.review, { review: true });
   const saveButton = event.target.closest("[data-save]");
   if (saveButton) toggleSaved(saveButton.dataset.save);
   const applyButton = event.target.closest("[data-apply]");
