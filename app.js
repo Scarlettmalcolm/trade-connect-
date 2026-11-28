@@ -1,6 +1,7 @@
 const { opportunities: sampleOpportunities, candidates } = window.TradeConnectData;
 
-const customOpportunities = JSON.parse(localStorage.getItem("tradeconnect-opportunities") || "[]");
+const customOpportunities = JSON.parse(localStorage.getItem("tradeconnect-opportunities") || "[]")
+  .map((item) => ({ ...item, image: "assets/construction.svg" }));
 const opportunities = [...customOpportunities, ...sampleOpportunities];
 const saved = new Set(JSON.parse(localStorage.getItem("tradeconnect-saved") || "[]"));
 const applied = new Set(JSON.parse(localStorage.getItem("tradeconnect-applied") || "[]"));
@@ -97,7 +98,6 @@ function openApplication(id) {
   currentApplicationId = id;
   document.querySelector("#apply-title").textContent = item.title;
   document.querySelector("#apply-description").textContent = `${item.business} · ${item.location}. ${item.description}`;
-  document.querySelector("#applicant-note").value = "";
   document.querySelector("#apply-dialog").showModal();
 }
 
@@ -177,7 +177,7 @@ document.querySelector("#post-form").addEventListener("submit", (event) => {
     type,
     trade: "Local trades",
     duration: document.querySelector("#post-duration").value.trim(),
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=850&q=80",
+    image: "assets/construction.svg",
     description: document.querySelector("#post-description").value.trim()
   };
   customOpportunities.unshift(custom);
