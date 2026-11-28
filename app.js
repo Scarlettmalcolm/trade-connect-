@@ -1,6 +1,7 @@
 const { opportunities: sampleOpportunities, candidates } = window.TradeConnectData;
 
-const customOpportunities = JSON.parse(localStorage.getItem("tradeconnect-opportunities") || "[]");
+const customOpportunities = JSON.parse(localStorage.getItem("tradeconnect-opportunities") || "[]")
+  .map((item) => ({ ...item, image: "assets/construction.svg" }));
 const opportunities = [...customOpportunities, ...sampleOpportunities];
 const saved = new Set(JSON.parse(localStorage.getItem("tradeconnect-saved") || "[]"));
 const applied = new Set(JSON.parse(localStorage.getItem("tradeconnect-applied") || "[]"));
@@ -17,7 +18,7 @@ const persist = () => {
 };
 const opportunityCard = (item) => `
   <article class="opportunity-card">
-    <div class="opportunity-image ${opportunityArtClass(item)}">
+    <div class="opportunity-image ${opportunityArtClass(item)}" style="background-image:linear-gradient(180deg,transparent 45%,#0B263D99),url('${escapeHTML(item.image || "assets/construction.svg")}')">
       <span class="type-tag">${escapeHTML(item.type)}</span>
       <button class="save-button ${saved.has(item.id) ? "saved" : ""}" data-save="${escapeHTML(item.id)}" aria-label="${saved.has(item.id) ? "Remove saved opportunity" : "Save opportunity"}" aria-pressed="${saved.has(item.id)}">${saved.has(item.id) ? "♥" : "♡"}</button>
       <span class="card-image-caption">${escapeHTML(item.trade.toUpperCase())} · ${escapeHTML(item.location.toUpperCase())}</span>
@@ -61,10 +62,10 @@ function updateDashboard() {
   document.querySelector("#applied-count").textContent = appliedItems.length;
   document.querySelector("#available-count").textContent = opportunities.length;
   document.querySelector("#student-saved-list").innerHTML = savedItems.length ? savedItems.map((item) => `
-    <div class="saved-row"><span class="saved-thumb ${opportunityArtClass(item)}" aria-hidden="true"></span><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · ${escapeHTML(item.location)}</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "View →"}</button></div>`).join("") :
+    <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · ${escapeHTML(item.location)}</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "View →"}</button></div>`).join("") :
     '<div class="saved-empty">Your saved opportunities will show up here.<br>Save something that catches your eye.</div>';
   document.querySelector("#student-application-list").innerHTML = appliedItems.length ? appliedItems.map((item) => `
-    <div class="saved-row"><span class="saved-thumb ${opportunityArtClass(item)}" aria-hidden="true"></span><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
+    <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
     '<div class="saved-empty">Practice applications you submit will appear here.<br>Nothing is sent to a real business.</div>';
 }
 
@@ -98,7 +99,6 @@ function openApplication(id) {
   currentApplicationId = id;
   document.querySelector("#apply-title").textContent = item.title;
   document.querySelector("#apply-description").textContent = `${item.business} · ${item.location}. ${item.description}`;
-  document.querySelector("#applicant-note").value = "";
   document.querySelector("#apply-dialog").showModal();
 }
 
@@ -178,6 +178,7 @@ document.querySelector("#post-form").addEventListener("submit", (event) => {
     type,
     trade: "Local trades",
     duration: document.querySelector("#post-duration").value.trim(),
+    image: "assets/construction.svg",
     description: document.querySelector("#post-description").value.trim()
   };
   customOpportunities.unshift(custom);

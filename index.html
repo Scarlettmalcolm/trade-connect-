@@ -20,6 +20,7 @@
         <button class="nav-link" data-view="opportunities">Explore opportunities</button>
         <button class="nav-link" data-view="student">Student hub</button>
         <button class="nav-link" data-view="employer">For employers</button>
+        <button class="nav-link" data-view="simulator">Network simulator</button>
       </nav>
       <button class="button button-small button-outline header-cta" data-view="opportunities">Find an opportunity <span aria-hidden="true">↗</span></button>
     </header>
@@ -119,15 +120,14 @@
 
     <footer class="site-footer">
       <div class="footer-main"><a class="brand brand-footer" href="#home" data-view="home"><span class="brand-mark" aria-hidden="true">T<span>+</span></span><span>Trade<span class="brand-light">Connect</span></span></a><p>Good work starts with a connection.</p><div class="footer-links"><button data-view="opportunities">Explore opportunities</button><button data-view="student">Student hub</button><button data-view="employer">For employers</button><button data-view="simulator">Network simulator</button></div></div>
-      <div class="footer-bottom"><span>© 2025 TradeConnect · A student prototype</span><span>Prototype only. Profiles and opportunities are fictional; no real applications are submitted.</span></div>
+      <div class="footer-bottom"><span>© 2026 TradeConnect · A student prototype</span><span>Prototype only. Profiles and opportunities are fictional; no real applications are submitted.</span></div>
     </footer>
 
     <dialog id="apply-dialog" class="modal">
       <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close dialog">×</button></form>
-      <div class="eyebrow">TAKE THE FIRST STEP</div><h2 id="apply-title">Say hello.</h2><p id="apply-description"></p>
-      <label class="form-label" for="applicant-name">Your name</label><input id="applicant-name" class="form-input" value="Jordan Morgan">
-      <label class="form-label" for="applicant-note">A short note</label><textarea id="applicant-note" class="form-input" rows="3" placeholder="What are you curious to learn?"></textarea>
-      <button class="button button-dark modal-submit" id="send-application">Send a practice application <span>→</span></button><small class="form-disclaimer">This prototype does not send real applications or store personal information.</small>
+      <div class="eyebrow">TAKE THE FIRST STEP</div><h2 id="apply-title">Practice application</h2><p id="apply-description"></p>
+      <div class="practice-profile"><span class="eyebrow">FICTIONAL STUDENT PROFILE</span><strong>Jordan Morgan · Student preview</strong><span>Interested in electrical work and renewable energy.</span></div>
+      <button type="button" class="button button-dark modal-submit" id="send-application">Simulate practice application <span>→</span></button><small class="form-disclaimer">No personal details are requested, stored, or sent. This only records a practice application in this browser.</small>
     </dialog>
 
     <dialog id="post-dialog" class="modal post-modal">
@@ -135,7 +135,7 @@
       <div class="eyebrow">SHARE WHAT YOU DO</div><h2>Post an opportunity.</h2><p>Give students a glimpse of the work you’re proud of.</p>
       <form id="post-form">
         <label class="form-label" for="post-title">Opportunity title</label><input id="post-title" class="form-input" required placeholder="e.g. A day with our electrical crew">
-        <div class="form-row"><div><label class="form-label" for="post-business">Business name</label><input id="post-business" class="form-input" required placeholder="Your local business"></div><div><label class="form-label" for="post-location">Location</label><input id="post-location" class="form-input" required placeholder="City, State"></div></div>
+        <div class="form-row"><div><label class="form-label" for="post-business">Business name</label><input id="post-business" class="form-input" required placeholder="Your local business"></div><div><label class="form-label" for="post-location">Location</label><input id="post-location" class="form-input" required placeholder="e.g. Antigonish, NS"></div></div>
         <div class="form-row"><div><label class="form-label" for="post-type">Experience type</label><select id="post-type" class="form-input"><option>Job shadow</option><option>Mentorship</option><option>Hands-on</option></select></div><div><label class="form-label" for="post-duration">Time commitment</label><input id="post-duration" class="form-input" required placeholder="e.g. Half day"></div></div>
         <label class="form-label" for="post-description">What will students experience?</label><textarea id="post-description" class="form-input" rows="3" required placeholder="Describe the work, the team, or the skills they might explore."></textarea>
         <button class="button button-dark modal-submit">Preview this opportunity <span>→</span></button><small class="form-disclaimer">Use fictional details. This preview is saved only in this browser and is not published to a real service.</small>
