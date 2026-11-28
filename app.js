@@ -105,10 +105,10 @@ function updateDashboard() {
     '<div class="saved-empty">Your saved opportunities will show up here.<br>Save something that catches your eye.</div>';
   document.querySelector("#student-application-list").innerHTML = appliedItems.length ? appliedItems.map((item) => `
     <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
-    '<div class="saved-empty">Practice applications you submit will appear here.<br>Nothing is sent to a real business.</div>';
+    '<div class="saved-empty">No practice applications yet. Choose an opportunity, then send a practice note to get started.<br>Nothing is sent to a real business.</div>';
 }
 
-function showView(viewId) {
+function showView(viewId, { scroll = true } = {}) {
   const target = document.getElementById(viewId);
   if (!target) return;
   document.querySelectorAll(".page-view").forEach((view) => view.classList.toggle("active", view === target));
@@ -116,8 +116,31 @@ function showView(viewId) {
   document.querySelector("#main-nav").classList.remove("open");
   document.querySelector("#menu-toggle").setAttribute("aria-expanded", "false");
   document.querySelector("#menu-toggle").setAttribute("aria-label", "Open navigation");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
   if (viewId === "opportunities") renderOpportunities();
+}
+
+function handleJourneyAction(action) {
+  if (action === "opportunities") {
+    showView("opportunities");
+    return;
+  }
+  if (action === "send-note") {
+    if (currentApplicationId && opportunities.some((item) => item.id === currentApplicationId)) {
+      openApplication(currentApplicationId);
+      return;
+    }
+    currentApplicationId = null;
+    showView("opportunities");
+    showToast("Choose an opportunity from the marketplace first, then return here to send a practice note.");
+    return;
+  }
+  if (action === "applications") {
+    showView("student", { scroll: false });
+    const applicationPanel = document.querySelector("#practice-applications");
+    applicationPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    applicationPanel.focus({ preventScroll: true });
+  }
 }
 
 function toggleSaved(id) {
@@ -169,6 +192,8 @@ function renderLocationOptions() {
 document.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) showView(viewButton.dataset.view);
+  const journeyButton = event.target.closest("[data-journey-action]");
+  if (journeyButton) handleJourneyAction(journeyButton.dataset.journeyAction);
   const saveButton = event.target.closest("[data-save]");
   if (saveButton) toggleSaved(saveButton.dataset.save);
   const applyButton = event.target.closest("[data-apply]");
