@@ -9,6 +9,7 @@ let currentApplicationId = null;
 let toastTimeout;
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+const opportunityArtClass = (item) => `art-${item.type.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const persist = () => {
   localStorage.setItem("tradeconnect-saved", JSON.stringify([...saved]));
   localStorage.setItem("tradeconnect-applied", JSON.stringify([...applied]));
@@ -16,7 +17,7 @@ const persist = () => {
 };
 const opportunityCard = (item) => `
   <article class="opportunity-card">
-    <div class="opportunity-image" style="background-image:url('${escapeHTML(item.image)}')">
+    <div class="opportunity-image ${opportunityArtClass(item)}">
       <span class="type-tag">${escapeHTML(item.type)}</span>
       <button class="save-button ${saved.has(item.id) ? "saved" : ""}" data-save="${escapeHTML(item.id)}" aria-label="${saved.has(item.id) ? "Remove saved opportunity" : "Save opportunity"}" aria-pressed="${saved.has(item.id)}">${saved.has(item.id) ? "♥" : "♡"}</button>
       <span class="card-image-caption">${escapeHTML(item.trade.toUpperCase())} · ${escapeHTML(item.location.toUpperCase())}</span>
@@ -60,10 +61,10 @@ function updateDashboard() {
   document.querySelector("#applied-count").textContent = appliedItems.length;
   document.querySelector("#available-count").textContent = opportunities.length;
   document.querySelector("#student-saved-list").innerHTML = savedItems.length ? savedItems.map((item) => `
-    <div class="saved-row"><img src="${escapeHTML(item.image)}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · ${escapeHTML(item.location)}</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "View →"}</button></div>`).join("") :
+    <div class="saved-row"><span class="saved-thumb ${opportunityArtClass(item)}" aria-hidden="true"></span><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · ${escapeHTML(item.location)}</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "View →"}</button></div>`).join("") :
     '<div class="saved-empty">Your saved opportunities will show up here.<br>Save something that catches your eye.</div>';
   document.querySelector("#student-application-list").innerHTML = appliedItems.length ? appliedItems.map((item) => `
-    <div class="saved-row"><img src="${escapeHTML(item.image)}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
+    <div class="saved-row"><span class="saved-thumb ${opportunityArtClass(item)}" aria-hidden="true"></span><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
     '<div class="saved-empty">Practice applications you submit will appear here.<br>Nothing is sent to a real business.</div>';
 }
 
@@ -177,7 +178,6 @@ document.querySelector("#post-form").addEventListener("submit", (event) => {
     type,
     trade: "Local trades",
     duration: document.querySelector("#post-duration").value.trim(),
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=850&q=80",
     description: document.querySelector("#post-description").value.trim()
   };
   customOpportunities.unshift(custom);
