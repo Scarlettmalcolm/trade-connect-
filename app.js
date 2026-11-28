@@ -1,0 +1,184 @@
+const { opportunities, candidates } = window.TradeConnectData;
+
+const saved = new Set(JSON.parse(localStorage.getItem("tradeconnect-saved") || "[]"));
+const applied = new Set(JSON.parse(localStorage.getItem("tradeconnect-applied") || "[]"));
+let showSavedOnly = false;
+let currentApplicationId = null;
+let toastTimeout;
+
+const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+const persist = () => {
+  localStorage.setItem("tradeconnect-saved", JSON.stringify([...saved]));
+  localStorage.setItem("tradeconnect-applied", JSON.stringify([...applied]));
+};
+const opportunityCard = (item) => `
+  <article class="opportunity-card">
+    <div class="opportunity-image" style="background-image:url('${escapeHTML(item.image)}')">
+      <span class="type-tag">${escapeHTML(item.type)}</span>
+      <button class="save-button ${saved.has(item.id) ? "saved" : ""}" data-save="${escapeHTML(item.id)}" aria-label="${saved.has(item.id) ? "Remove saved opportunity" : "Save opportunity"}" aria-pressed="${saved.has(item.id)}">${saved.has(item.id) ? "♥" : "♡"}</button>
+      <span class="card-image-caption">${escapeHTML(item.trade.toUpperCase())} · ${escapeHTML(item.location.toUpperCase())}</span>
+    </div>
+    <div class="opportunity-info">
+      <div class="company-line"><span class="company-mark">${escapeHTML(item.business.charAt(0))}</span>${escapeHTML(item.business)}</div>
+      <h3>${escapeHTML(item.title)}</h3>
+      <div class="opportunity-meta"><span>⌖ ${escapeHTML(item.location)}</span><span>◷ ${escapeHTML(item.duration)}</span></div>
+      <div class="opportunity-footer"><span>${escapeHTML(item.trade)} · ${escapeHTML(item.type)}</span><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "Learn more →"}</button></div>
+    </div>
+  </article>`;
+
+function showToast(message) {
+  const toast = document.querySelector("#toast");
+  toast.textContent = message;
+  toast.classList.add("visible");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove("visible"), 3000);
+}
+
+function renderOpportunities() {
+  const query = document.querySelector("#search-input").value.trim().toLowerCase();
+  const type = document.querySelector("#type-filter").value;
+  const location = document.querySelector("#location-filter").value;
+  const matches = opportunities.filter((item) => {
+    const text = `${item.title} ${item.business} ${item.trade} ${item.location} ${item.type} ${item.description}`.toLowerCase();
+    return (!query || text.includes(query)) && (type === "all" || item.type === type) &&
+      (location === "all" || item.location === location) && (!showSavedOnly || saved.has(item.id));
+  });
+  document.querySelector("#market-list").innerHTML = matches.map(opportunityCard).join("");
+  document.querySelector("#results-count").textContent = `${matches.length} ${matches.length === 1 ? "opportunity" : "opportunities"}`;
+  document.querySelector("#empty-state").classList.toggle("hidden", matches.length !== 0);
+  document.querySelector("#market-list").classList.toggle("hidden", matches.length === 0);
+  updateDashboard();
+}
+
+function updateDashboard() {
+  document.querySelector("#saved-count").textContent = saved.size;
+  document.querySelector("#applied-count").textContent = applied.size;
+  document.querySelector("#available-count").textContent = opportunities.length;
+  const savedItems = opportunities.filter((item) => saved.has(item.id));
+  document.querySelector("#student-saved-list").innerHTML = savedItems.length ? savedItems.map((item) => `
+    <div class="saved-row"><img src="${escapeHTML(item.image)}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · ${escapeHTML(item.location)}</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "View →"}</button></div>`).join("") :
+    '<div class="saved-empty">Your saved opportunities will show up here.<br>Save something that catches your eye.</div>';
+}
+
+function showView(viewId) {
+  const target = document.getElementById(viewId);
+  if (!target) return;
+  document.querySelectorAll(".page-view").forEach((view) => view.classList.toggle("active", view === target));
+  document.querySelectorAll(".nav-link").forEach((link) => link.classList.toggle("active", link.dataset.view === viewId));
+  document.querySelector("#main-nav").classList.remove("open");
+  document.querySelector("#menu-toggle").setAttribute("aria-expanded", "false");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (viewId === "opportunities") renderOpportunities();
+}
+
+function toggleSaved(id) {
+  if (saved.has(id)) {
+    saved.delete(id);
+    showToast("Removed from your saved opportunities.");
+  } else {
+    saved.add(id);
+    showToast("Saved for later. Find it in your student hub.");
+  }
+  persist();
+  renderOpportunities();
+  document.querySelector("#featured-list").innerHTML = opportunities.slice(0, 3).map(opportunityCard).join("");
+}
+
+function openApplication(id) {
+  const item = opportunities.find((opportunity) => opportunity.id === id);
+  if (!item) return;
+  currentApplicationId = id;
+  document.querySelector("#apply-title").textContent = item.title;
+  document.querySelector("#apply-description").textContent = `${item.business} · ${item.location}. ${item.description}`;
+  document.querySelector("#applicant-note").value = "";
+  document.querySelector("#apply-dialog").showModal();
+}
+
+function updateSimulator() {
+  const students = Number(document.querySelector("#student-slider").value);
+  const employers = Number(document.querySelector("#employer-slider").value);
+  const connections = students * employers;
+  const formatted = new Intl.NumberFormat("en-US").format(connections);
+  document.querySelector("#student-value").textContent = students;
+  document.querySelector("#employer-value").textContent = employers;
+  document.querySelector("#student-result").textContent = students;
+  document.querySelector("#employer-result").textContent = employers;
+  document.querySelector("#connections-result").textContent = formatted;
+  document.querySelector("#potential-value").textContent = formatted;
+  const count = Math.min(24, Math.max(5, Math.round(Math.sqrt(connections) / 5)));
+  document.querySelector("#connection-visual").innerHTML = Array.from({ length: count }, () => "<span></span>").join("");
+}
+
+document.addEventListener("click", (event) => {
+  const viewButton = event.target.closest("[data-view]");
+  if (viewButton) showView(viewButton.dataset.view);
+  const saveButton = event.target.closest("[data-save]");
+  if (saveButton) toggleSaved(saveButton.dataset.save);
+  const applyButton = event.target.closest("[data-apply]");
+  if (applyButton) openApplication(applyButton.dataset.apply);
+  const contactButton = event.target.closest("[data-contact]");
+  if (contactButton) showToast("This is a fictional student profile in a prototype preview.");
+});
+
+document.querySelector("#menu-toggle").addEventListener("click", (event) => {
+  const nav = document.querySelector("#main-nav");
+  const open = nav.classList.toggle("open");
+  event.currentTarget.setAttribute("aria-expanded", String(open));
+});
+["#search-input", "#type-filter", "#location-filter"].forEach((selector) => {
+  document.querySelector(selector).addEventListener(selector === "#search-input" ? "input" : "change", renderOpportunities);
+});
+document.querySelector("#saved-filter").addEventListener("click", (event) => {
+  showSavedOnly = !showSavedOnly;
+  event.currentTarget.classList.toggle("is-active", showSavedOnly);
+  renderOpportunities();
+});
+document.querySelector("#clear-filters").addEventListener("click", () => {
+  document.querySelector("#search-input").value = "";
+  document.querySelector("#type-filter").value = "all";
+  document.querySelector("#location-filter").value = "all";
+  showSavedOnly = false;
+  document.querySelector("#saved-filter").classList.remove("is-active");
+  renderOpportunities();
+});
+document.querySelector("#send-application").addEventListener("click", () => {
+  if (!currentApplicationId) return;
+  applied.add(currentApplicationId);
+  persist();
+  document.querySelector("#apply-dialog").close();
+  renderOpportunities();
+  showToast("Practice application recorded in this browser. No real application was sent.");
+});
+document.querySelector("#open-post-form").addEventListener("click", () => document.querySelector("#post-dialog").showModal());
+document.querySelector("#post-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const type = document.querySelector("#post-type").value;
+  const custom = {
+    id: `community-${Date.now()}`,
+    title: document.querySelector("#post-title").value.trim(),
+    business: document.querySelector("#post-business").value.trim(),
+    location: document.querySelector("#post-location").value.trim(),
+    type,
+    trade: "Local trades",
+    duration: document.querySelector("#post-duration").value.trim(),
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=850&q=80",
+    description: document.querySelector("#post-description").value.trim()
+  };
+  opportunities.unshift(custom);
+  document.querySelector("#post-form").reset();
+  document.querySelector("#post-dialog").close();
+  document.querySelector("#location-filter").insertAdjacentHTML("beforeend", `<option value="${escapeHTML(custom.location)}">${escapeHTML(custom.location)}</option>`);
+  document.querySelector("#featured-list").innerHTML = opportunities.slice(0, 3).map(opportunityCard).join("");
+  updateDashboard();
+  showToast("Opportunity preview added. It’s only visible in this browser.");
+});
+document.querySelector("#student-slider").addEventListener("input", updateSimulator);
+document.querySelector("#employer-slider").addEventListener("input", updateSimulator);
+
+document.querySelector("#featured-list").innerHTML = opportunities.slice(0, 3).map(opportunityCard).join("");
+document.querySelector("#candidate-list").innerHTML = candidates.map((candidate) => `
+  <article class="candidate-card"><div class="candidate-top"><div class="candidate-avatar">${escapeHTML(candidate.initials)}</div><div><h3>${escapeHTML(candidate.name)}</h3><span>${escapeHTML(candidate.year)}</span></div></div><p>${escapeHTML(candidate.bio)}</p><div class="interest-tags">${candidate.interests.map((interest) => `<span>${escapeHTML(interest)}</span>`).join("")}</div><button class="candidate-contact" data-contact="${escapeHTML(candidate.initials)}">View student preview ↗</button></article>`).join("");
+const locations = [...new Set(opportunities.map((item) => item.location))].sort();
+document.querySelector("#location-filter").insertAdjacentHTML("beforeend", locations.map((location) => `<option value="${escapeHTML(location)}">${escapeHTML(location)}</option>`).join(""));
+updateDashboard();
+updateSimulator();

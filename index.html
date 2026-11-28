@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#122b3b">
+    <meta name="description" content="TradeConnect connects university students with local skilled trades businesses for practical experience, mentorship, and hands-on learning.">
+    <title>TradeConnect — Practical experience meets local trades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" data-view="home" aria-label="TradeConnect home">
+        <span class="brand-mark" aria-hidden="true">T<span>+</span></span>
+        <span>Trade<span class="brand-light">Connect</span></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home">Home</button>
+        <button class="nav-link" data-view="opportunities">Explore opportunities</button>
+        <button class="nav-link" data-view="student">Student hub</button>
+        <button class="nav-link" data-view="employer">For employers</button>
+      </nav>
+      <button class="button button-small button-outline header-cta" data-view="opportunities">Find an opportunity <span aria-hidden="true">↗</span></button>
+    </header>
+
+    <main>
+      <section class="page-view active" id="home">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Connecting students with local trades</div>
+            <h1>Experience the trades.<br>Build what’s <em>next.</em></h1>
+            <p class="hero-description">TradeConnect helps university students get the practical experience that’s hard to find—and helps local skilled trades businesses meet the next generation of talent.</p>
+            <div class="hero-actions">
+              <button class="button button-gold" data-view="opportunities">Explore opportunities <span aria-hidden="true">→</span></button>
+              <button class="button button-text" data-view="employer">I’m an employer <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true"><span>JM</span><span>AK</span><span>RS</span><span>+</span></div>
+              <div><strong>Practical experience starts with a connection.</strong><small>Students and local trades businesses, together</small></div>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="hero-photo">
+              <div class="photo-badge"><span class="badge-icon">✳</span><span><b>Learn from local tradespeople</b><small>who make it happen.</small></span></div>
+              <div class="photo-caption"><span>ON THE JOB</span><span>01 — 03</span></div>
+            </div>
+            <div class="floating-note"><span class="note-icon">↗</span><div><b>Real-world experience</b><small>Right in your community</small></div></div>
+            <div class="hero-scribble" aria-hidden="true">✳</div>
+          </div>
+          <div class="hero-bottom"><span>REAL-WORLD EXPERIENCE. LOCAL MENTORS. A STRONGER TALENT PIPELINE.</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </section>
+
+        <section class="section-wrap intro-section">
+          <div class="section-heading">
+            <div><div class="eyebrow">Closing the experience gap</div><h2>Get the practical experience<br>that’s hard to find.</h2></div>
+            <p>Students need a way into the trades. Local businesses need ways to reach emerging talent. TradeConnect brings both together through real-world learning.</p>
+          </div>
+          <div class="path-grid">
+            <article class="path-card path-card-dark"><span class="path-number">01 / SHADOW</span><div class="path-icon">◷</div><h3>See the work<br>up close.</h3><p>Spend a day alongside a local professional and experience a trade firsthand.</p><button class="card-link" data-view="opportunities">Explore job shadows <span>↗</span></button></article>
+            <article class="path-card path-card-cream"><span class="path-number">02 / MENTOR</span><div class="path-icon">✳</div><h3>Learn from<br>someone who’s been there.</h3><p>Build a genuine connection and get practical guidance for your next step.</p><button class="card-link" data-view="opportunities">Find a mentor <span>↗</span></button></article>
+            <article class="path-card path-card-gold"><span class="path-number">03 / GET HANDS-ON</span><div class="path-icon">⌁</div><h3>Try a new skill<br>for yourself.</h3><p>Join a workshop or project and discover what you’re capable of making.</p><button class="card-link" data-view="opportunities">Try a workshop <span>↗</span></button></article>
+          </div>
+        </section>
+
+        <section class="section-wrap featured-section">
+          <div class="section-heading section-heading-tight">
+            <div><div class="eyebrow">Learn locally. Build what’s next.</div><h2>Real-world opportunities.<br>Local trades businesses.</h2></div>
+            <button class="button button-outline" data-view="opportunities">View all opportunities <span>→</span></button>
+          </div>
+          <div class="opportunity-grid" id="featured-list"></div>
+        </section>
+
+        <section class="band-section">
+          <div class="band-inner">
+            <div class="band-copy"><div class="eyebrow eyebrow-light">A stronger local talent pipeline</div><h2>When students and businesses connect,<br>possibilities <em>grow.</em></h2><p>More students can access practical experience. More local employers can meet young talent. Every new member makes more useful connections possible.</p><button class="button button-gold" data-view="simulator">See how it works <span>→</span></button></div>
+            <div class="band-stat"><span class="stat-big">1 × 1</span><span class="stat-rule"></span><strong>One student.<br>One local business.</strong><small>A practical first step for both.</small></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-view section-wrap interior-view" id="opportunities">
+        <div class="page-heading"><div><div class="eyebrow">Practical experience, close to home</div><h1>Find your next<br><em>first step.</em></h1></div><p>Browse fictional job shadows, mentorships, and hands-on learning experiences with local skilled trades businesses.</p></div>
+        <div class="market-toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search trades, skills, or businesses" aria-label="Search opportunities"></label>
+          <select id="type-filter" aria-label="Filter by opportunity type"><option value="all">All experiences</option><option value="Job shadow">Job shadow</option><option value="Mentorship">Mentorship</option><option value="Hands-on">Hands-on learning</option></select>
+          <select id="location-filter" aria-label="Filter by location"><option value="all">All locations</option></select>
+          <button id="saved-filter" class="button button-outline saved-toggle">♡ <span>Saved</span></button>
+        </div>
+        <div class="results-line"><span id="results-count">0 opportunities</span><span>Explore local learning and career connections.</span></div>
+        <div class="opportunity-grid market-grid" id="market-list"></div>
+        <div class="empty-state hidden" id="empty-state"><span>⌕</span><h3>No opportunities found just yet.</h3><p>Try changing your search or filters to see what’s out there.</p><button class="button button-outline" id="clear-filters">Clear filters</button></div>
+      </section>
+
+      <section class="page-view section-wrap interior-view" id="student">
+        <div class="page-heading"><div><div class="eyebrow">Your TradeConnect</div><h1>Your next step,<br><em>your way.</em></h1></div><p>A little curiosity goes a long way. Keep track of what caught your eye and the experiences you’ve started.</p></div>
+        <div class="dashboard-welcome"><div class="welcome-monogram">J</div><div><span class="eyebrow">STUDENT PREVIEW</span><h2>Good to see you, Jordan.</h2><p>Your journey is just getting started. Find an opportunity that feels right.</p></div><button class="button button-gold" data-view="opportunities">Explore opportunities <span>→</span></button></div>
+        <div class="dashboard-stats"><article><span>Saved opportunities</span><b id="saved-count">0</b><small>Worth a second look</small></article><article><span>Applications sent</span><b id="applied-count">0</b><small>Taking your first steps</small></article><article><span>Experiences to explore</span><b id="available-count">0</b><small>Right here in your community</small></article></div>
+        <div class="dashboard-columns"><section class="dashboard-panel"><div class="panel-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>Your saved list</h2></div><button class="subtle-link" data-view="opportunities">Browse all →</button></div><div id="student-saved-list" class="saved-list"></div></section><section class="dashboard-panel journey-panel"><span class="eyebrow">A GOOD PLACE TO BEGIN</span><h2>Not sure where to start?</h2><p>Try a one-day job shadow. Meet someone in the trades, ask all your questions, and see if it feels like your kind of work.</p><div class="journey-step"><span>01</span><span>Choose an opportunity<br><small>Browse at your own pace.</small></span><span>↗</span></div><div class="journey-step"><span>02</span><span>Send a note<br><small>Tell them what interests you.</small></span><span>↗</span></div><div class="journey-step"><span>03</span><span>See where it takes you<br><small>Every journey starts somewhere.</small></span><span>↗</span></div><button class="button button-dark" data-view="opportunities">Take the first step <span>→</span></button></section></div>
+      </section>
+
+      <section class="page-view section-wrap interior-view" id="employer">
+        <div class="page-heading"><div><div class="eyebrow">For local skilled trades businesses</div><h1>Meet the next<br><em>generation.</em></h1></div><p>TradeConnect helps local employers reach university students and introduce young talent to the practical work, people, and skills behind the trades.</p></div>
+        <div class="employer-hero"><div><span class="eyebrow eyebrow-light">HELP BUILD THE NEXT GENERATION OF TRADESPEOPLE</span><h2>Your experience<br>could be their<br><em>starting point.</em></h2><p>Share a job shadow, mentorship, or hands-on learning opportunity and make it easier for curious students to discover your trade.</p><button class="button button-gold" id="open-post-form">Post an opportunity <span>↗</span></button></div><div class="employer-art"><span>PASS<br>IT ON.</span><span class="employer-art-mark">✳</span><small>SKILLS GROW WHEN THEY’RE SHARED</small></div></div>
+        <div class="employer-section-heading"><div><div class="eyebrow">Meet the next generation</div><h2>Curious, capable, ready to learn.</h2></div><span class="candidate-note">Fictional student profiles · Prototype preview</span></div>
+        <div class="candidate-grid" id="candidate-list"></div>
+      </section>
+
+      <section class="page-view section-wrap interior-view" id="simulator">
+        <div class="page-heading"><div><div class="eyebrow">The network effect</div><h1>More connections.<br><em>More possibility.</em></h1></div><p>TradeConnect gets more useful as the community grows. Move the sliders and see how a thriving local network can create more potential connections.</p></div>
+        <div class="simulator">
+          <div class="sim-controls"><div class="eyebrow">GROW THE COMMUNITY</div><h2>Every new connection<br>adds to the picture.</h2><label class="slider-label" for="student-slider"><span><span class="slider-icon">♙</span> Students</span><b id="student-value">120</b></label><input id="student-slider" type="range" min="10" max="500" step="10" value="120"><div class="range-hints"><span>10</span><span>500</span></div><label class="slider-label" for="employer-slider"><span><span class="slider-icon">⌂</span> Local businesses</span><b id="employer-value">24</b></label><input id="employer-slider" type="range" min="2" max="100" step="2" value="24"><div class="range-hints"><span>2</span><span>100</span></div><p class="sim-note">An illustrative model, not a forecast. Every connection represents a possible introduction—not a guaranteed match.</p></div>
+          <div class="sim-results"><span class="eyebrow">COMMUNITY POTENTIAL</span><div class="potential-number" id="potential-value">2,880</div><div class="potential-label">possible student–business connections</div><div class="connection-visual" id="connection-visual" aria-hidden="true"></div><div class="sim-breakdown"><div><span class="sim-dot sim-dot-blue"></span><span>Students</span><b id="student-result">120</b></div><div><span class="sim-dot sim-dot-gold"></span><span>Local businesses</span><b id="employer-result">24</b></div><div><span class="sim-dot sim-dot-cream"></span><span>Potential connections</span><b id="connections-result">2,880</b></div></div><div class="sim-footnote">Potential connections = students × businesses. More participants mean more ways for people to find the right fit.</div></div>
+        </div>
+        <div class="sim-bottom"><span>ONE STUDENT. ONE BUSINESS. A WHOLE LOT OF POSSIBILITY.</span><button class="button button-dark" data-view="opportunities">Find a connection <span>→</span></button></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main"><a class="brand brand-footer" href="#home" data-view="home"><span class="brand-mark" aria-hidden="true">T<span>+</span></span><span>Trade<span class="brand-light">Connect</span></span></a><p>Good work starts with a connection.</p><div class="footer-links"><button data-view="opportunities">Explore opportunities</button><button data-view="student">Student hub</button><button data-view="employer">For employers</button><button data-view="simulator">Network simulator</button></div></div>
+      <div class="footer-bottom"><span>© 2025 TradeConnect · A student prototype</span><span>Prototype only. Profiles and opportunities are fictional; no real applications are submitted.</span></div>
+    </footer>
+
+    <dialog id="apply-dialog" class="modal">
+      <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close dialog">×</button></form>
+      <div class="eyebrow">TAKE THE FIRST STEP</div><h2 id="apply-title">Say hello.</h2><p id="apply-description"></p>
+      <label class="form-label" for="applicant-name">Your name</label><input id="applicant-name" class="form-input" value="Jordan Morgan">
+      <label class="form-label" for="applicant-note">A short note</label><textarea id="applicant-note" class="form-input" rows="3" placeholder="What are you curious to learn?"></textarea>
+      <button class="button button-dark modal-submit" id="send-application">Send a practice application <span>→</span></button><small class="form-disclaimer">This prototype does not send real applications or store personal information.</small>
+    </dialog>
+
+    <dialog id="post-dialog" class="modal post-modal">
+      <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close dialog">×</button></form>
+      <div class="eyebrow">SHARE WHAT YOU DO</div><h2>Post an opportunity.</h2><p>Give students a glimpse of the work you’re proud of.</p>
+      <form id="post-form">
+        <label class="form-label" for="post-title">Opportunity title</label><input id="post-title" class="form-input" required placeholder="e.g. A day with our electrical crew">
+        <div class="form-row"><div><label class="form-label" for="post-business">Business name</label><input id="post-business" class="form-input" required placeholder="Your local business"></div><div><label class="form-label" for="post-location">Location</label><input id="post-location" class="form-input" required placeholder="City, State"></div></div>
+        <div class="form-row"><div><label class="form-label" for="post-type">Experience type</label><select id="post-type" class="form-input"><option>Job shadow</option><option>Mentorship</option><option>Hands-on</option></select></div><div><label class="form-label" for="post-duration">Time commitment</label><input id="post-duration" class="form-input" required placeholder="e.g. Half day"></div></div>
+        <label class="form-label" for="post-description">What will students experience?</label><textarea id="post-description" class="form-input" rows="3" required placeholder="Describe the work, the team, or the skills they might explore."></textarea>
+        <button class="button button-dark modal-submit">Preview this opportunity <span>→</span></button><small class="form-disclaimer">Prototype only: posts are temporary and not published to a real service.</small>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
