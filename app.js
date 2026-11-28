@@ -1,24 +1,63 @@
 const { opportunities: sampleOpportunities, candidates } = window.TradeConnectData;
 
-const customOpportunities = JSON.parse(localStorage.getItem("tradeconnect-opportunities") || "[]")
+const isStoredOpportunity = (item) => item && typeof item === "object" && !Array.isArray(item) &&
+  ["id", "title", "business", "type", "trade", "location", "duration", "description"]
+    .every((key) => typeof item[key] === "string" && item[key].trim() !== "");
+
+function readStoredArray(key, isValidItem) {
+  let raw;
+  try {
+    raw = localStorage.getItem(key);
+  } catch (error) {
+    console.warn(`Unable to read TradeConnect data from browser storage (${key}).`, error);
+    return [];
+  }
+  if (raw === null) return [];
+
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    console.warn(`Ignoring malformed TradeConnect browser data (${key}).`, error);
+    return [];
+  }
+  if (!Array.isArray(parsed)) {
+    console.warn(`Ignoring TradeConnect browser data with an unexpected structure (${key}).`);
+    return [];
+  }
+
+  const validItems = parsed.filter(isValidItem);
+  if (validItems.length !== parsed.length) {
+    console.warn(`Ignoring invalid entries in TradeConnect browser data (${key}).`);
+  }
+  return validItems;
+}
+
+const customOpportunities = readStoredArray("tradeconnect-opportunities", isStoredOpportunity)
   .map((item) => ({ ...item, image: "assets/construction.svg" }));
 const opportunities = [...customOpportunities, ...sampleOpportunities];
-const saved = new Set(JSON.parse(localStorage.getItem("tradeconnect-saved") || "[]"));
-const applied = new Set(JSON.parse(localStorage.getItem("tradeconnect-applied") || "[]"));
+const saved = new Set(readStoredArray("tradeconnect-saved", (item) => typeof item === "string" && item.length > 0));
+const applied = new Set(readStoredArray("tradeconnect-applied", (item) => typeof item === "string" && item.length > 0));
 let showSavedOnly = false;
 let currentApplicationId = null;
 let toastTimeout;
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-const opportunityArtClass = (item) => `art-${item.type.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-const persist = () => {
-  localStorage.setItem("tradeconnect-saved", JSON.stringify([...saved]));
-  localStorage.setItem("tradeconnect-applied", JSON.stringify([...applied]));
-  localStorage.setItem("tradeconnect-opportunities", JSON.stringify(customOpportunities));
-};
+
+function persist() {
+  try {
+    localStorage.setItem("tradeconnect-saved", JSON.stringify([...saved]));
+    localStorage.setItem("tradeconnect-applied", JSON.stringify([...applied]));
+    localStorage.setItem("tradeconnect-opportunities", JSON.stringify(customOpportunities));
+    return true;
+  } catch (error) {
+    console.error("Unable to save TradeConnect changes to browser storage.", error);
+    return false;
+  }
+}
 const opportunityCard = (item) => `
   <article class="opportunity-card">
-    <div class="opportunity-image ${opportunityArtClass(item)}" style="background-image:linear-gradient(180deg,transparent 45%,#0B263D99),url('${escapeHTML(item.image || "assets/construction.svg")}')">
+    <div class="opportunity-image" style="background-image:linear-gradient(180deg,transparent 45%,#0B263D99),url('${escapeHTML(item.image || "assets/construction.svg")}')">
       <span class="type-tag">${escapeHTML(item.type)}</span>
       <button class="save-button ${saved.has(item.id) ? "saved" : ""}" data-save="${escapeHTML(item.id)}" aria-label="${saved.has(item.id) ? "Remove saved opportunity" : "Save opportunity"}" aria-pressed="${saved.has(item.id)}">${saved.has(item.id) ? "♥" : "♡"}</button>
       <span class="card-image-caption">${escapeHTML(item.trade.toUpperCase())} · ${escapeHTML(item.location.toUpperCase())}</span>
@@ -76,6 +115,7 @@ function showView(viewId) {
   document.querySelectorAll(".nav-link").forEach((link) => link.classList.toggle("active", link.dataset.view === viewId));
   document.querySelector("#main-nav").classList.remove("open");
   document.querySelector("#menu-toggle").setAttribute("aria-expanded", "false");
+  document.querySelector("#menu-toggle").setAttribute("aria-label", "Open navigation");
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (viewId === "opportunities") renderOpportunities();
 }
@@ -88,7 +128,7 @@ function toggleSaved(id) {
     saved.add(id);
     showToast("Saved for later. Find it in your student hub.");
   }
-  persist();
+  if (!persist()) showToast("This change is available for this session but could not be saved in browser storage.");
   renderOpportunities();
   document.querySelector("#featured-list").innerHTML = opportunities.slice(0, 3).map(opportunityCard).join("");
 }
@@ -141,6 +181,7 @@ document.querySelector("#menu-toggle").addEventListener("click", (event) => {
   const nav = document.querySelector("#main-nav");
   const open = nav.classList.toggle("open");
   event.currentTarget.setAttribute("aria-expanded", String(open));
+  event.currentTarget.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
 });
 ["#search-input", "#type-filter", "#location-filter"].forEach((selector) => {
   document.querySelector(selector).addEventListener(selector === "#search-input" ? "input" : "change", renderOpportunities);
@@ -161,10 +202,12 @@ document.querySelector("#clear-filters").addEventListener("click", () => {
 document.querySelector("#send-application").addEventListener("click", () => {
   if (!currentApplicationId) return;
   applied.add(currentApplicationId);
-  persist();
+  const savedToStorage = persist();
   document.querySelector("#apply-dialog").close();
   renderOpportunities();
-  showToast("Practice application recorded in this browser. No real application was sent.");
+  showToast(savedToStorage
+    ? "Practice application recorded in this browser. No real application was sent."
+    : "Practice application recorded for this session only. No real application was sent.");
 });
 document.querySelector("#open-post-form").addEventListener("click", () => document.querySelector("#post-dialog").showModal());
 document.querySelector("#post-form").addEventListener("submit", (event) => {
@@ -183,13 +226,15 @@ document.querySelector("#post-form").addEventListener("submit", (event) => {
   };
   customOpportunities.unshift(custom);
   opportunities.unshift(custom);
-  persist();
+  const savedToStorage = persist();
   document.querySelector("#post-form").reset();
   document.querySelector("#post-dialog").close();
   renderLocationOptions();
   document.querySelector("#featured-list").innerHTML = opportunities.slice(0, 3).map(opportunityCard).join("");
   updateDashboard();
-  showToast("Fictional opportunity preview added and saved in this browser.");
+  showToast(savedToStorage
+    ? "Fictional opportunity preview added and saved in this browser."
+    : "Fictional opportunity preview added for this session only.");
 });
 document.querySelector("#student-slider").addEventListener("input", updateSimulator);
 document.querySelector("#employer-slider").addEventListener("input", updateSimulator);
