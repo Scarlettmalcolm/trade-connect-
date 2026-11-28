@@ -105,8 +105,8 @@ function updateDashboard() {
     <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · ${escapeHTML(item.location)}</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "View →"}</button></div>`).join("") :
     '<div class="saved-empty">Your saved opportunities will show up here.<br>Save something that catches your eye.</div>';
   document.querySelector("#student-application-list").innerHTML = appliedItems.length ? appliedItems.map((item) => `
-    <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
-    '<div class="saved-empty">Practice applications you submit will appear here.<br>Nothing is sent to a real business.</div>';
+    <div class="saved-row"><img class="saved-thumb" src="${escapeHTML(item.image || "assets/construction.svg")}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-review="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
+    '<div class="saved-empty">You haven’t sent a practice application yet.<br>Choose an opportunity to get started. Nothing is sent to a real business.<br><button class="button button-outline" data-view="opportunities">Browse opportunities →</button></div>';
 }
 
 function showView(viewId, { scroll = true } = {}) {
@@ -201,6 +201,10 @@ function renderLocationOptions() {
 document.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) showView(viewButton.dataset.view);
+  const journeyButton = event.target.closest("[data-journey-action]");
+  if (journeyButton) handleJourneyAction(journeyButton.dataset.journeyAction);
+  const reviewButton = event.target.closest("[data-review]");
+  if (reviewButton) openApplication(reviewButton.dataset.review, { review: true });
   const saveButton = event.target.closest("[data-save]");
   if (saveButton) toggleSaved(saveButton.dataset.save);
   const applyButton = event.target.closest("[data-apply]");
