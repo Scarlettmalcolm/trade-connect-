@@ -1,5 +1,7 @@
-const { opportunities, candidates } = window.TradeConnectData;
+const { opportunities: sampleOpportunities, candidates } = window.TradeConnectData;
 
+const customOpportunities = JSON.parse(localStorage.getItem("tradeconnect-opportunities") || "[]");
+const opportunities = [...customOpportunities, ...sampleOpportunities];
 const saved = new Set(JSON.parse(localStorage.getItem("tradeconnect-saved") || "[]"));
 const applied = new Set(JSON.parse(localStorage.getItem("tradeconnect-applied") || "[]"));
 let showSavedOnly = false;
@@ -10,6 +12,7 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&"
 const persist = () => {
   localStorage.setItem("tradeconnect-saved", JSON.stringify([...saved]));
   localStorage.setItem("tradeconnect-applied", JSON.stringify([...applied]));
+  localStorage.setItem("tradeconnect-opportunities", JSON.stringify(customOpportunities));
 };
 const opportunityCard = (item) => `
   <article class="opportunity-card">
@@ -51,13 +54,17 @@ function renderOpportunities() {
 }
 
 function updateDashboard() {
-  document.querySelector("#saved-count").textContent = saved.size;
-  document.querySelector("#applied-count").textContent = applied.size;
-  document.querySelector("#available-count").textContent = opportunities.length;
   const savedItems = opportunities.filter((item) => saved.has(item.id));
+  const appliedItems = opportunities.filter((item) => applied.has(item.id));
+  document.querySelector("#saved-count").textContent = savedItems.length;
+  document.querySelector("#applied-count").textContent = appliedItems.length;
+  document.querySelector("#available-count").textContent = opportunities.length;
   document.querySelector("#student-saved-list").innerHTML = savedItems.length ? savedItems.map((item) => `
     <div class="saved-row"><img src="${escapeHTML(item.image)}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · ${escapeHTML(item.location)}</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">${applied.has(item.id) ? "Applied ✓" : "View →"}</button></div>`).join("") :
     '<div class="saved-empty">Your saved opportunities will show up here.<br>Save something that catches your eye.</div>';
+  document.querySelector("#student-application-list").innerHTML = appliedItems.length ? appliedItems.map((item) => `
+    <div class="saved-row"><img src="${escapeHTML(item.image)}" alt=""><div><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.business)} · Practice application recorded</small></div><button class="apply-button" data-apply="${escapeHTML(item.id)}">Review →</button></div>`).join("") :
+    '<div class="saved-empty">Practice applications you submit will appear here.<br>Nothing is sent to a real business.</div>';
 }
 
 function showView(viewId) {
@@ -107,6 +114,15 @@ function updateSimulator() {
   document.querySelector("#potential-value").textContent = formatted;
   const count = Math.min(24, Math.max(5, Math.round(Math.sqrt(connections) / 5)));
   document.querySelector("#connection-visual").innerHTML = Array.from({ length: count }, () => "<span></span>").join("");
+}
+
+function renderLocationOptions() {
+  const filter = document.querySelector("#location-filter");
+  const currentLocation = filter.value;
+  const locations = [...new Set(opportunities.map((item) => item.location))].sort();
+  filter.innerHTML = '<option value="all">All locations</option>' +
+    locations.map((location) => `<option value="${escapeHTML(location)}">${escapeHTML(location)}</option>`).join("");
+  if (locations.includes(currentLocation)) filter.value = currentLocation;
 }
 
 document.addEventListener("click", (event) => {
@@ -164,13 +180,15 @@ document.querySelector("#post-form").addEventListener("submit", (event) => {
     image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=850&q=80",
     description: document.querySelector("#post-description").value.trim()
   };
+  customOpportunities.unshift(custom);
   opportunities.unshift(custom);
+  persist();
   document.querySelector("#post-form").reset();
   document.querySelector("#post-dialog").close();
-  document.querySelector("#location-filter").insertAdjacentHTML("beforeend", `<option value="${escapeHTML(custom.location)}">${escapeHTML(custom.location)}</option>`);
+  renderLocationOptions();
   document.querySelector("#featured-list").innerHTML = opportunities.slice(0, 3).map(opportunityCard).join("");
   updateDashboard();
-  showToast("Opportunity preview added. It’s only visible in this browser.");
+  showToast("Fictional opportunity preview added and saved in this browser.");
 });
 document.querySelector("#student-slider").addEventListener("input", updateSimulator);
 document.querySelector("#employer-slider").addEventListener("input", updateSimulator);
@@ -178,7 +196,6 @@ document.querySelector("#employer-slider").addEventListener("input", updateSimul
 document.querySelector("#featured-list").innerHTML = opportunities.slice(0, 3).map(opportunityCard).join("");
 document.querySelector("#candidate-list").innerHTML = candidates.map((candidate) => `
   <article class="candidate-card"><div class="candidate-top"><div class="candidate-avatar">${escapeHTML(candidate.initials)}</div><div><h3>${escapeHTML(candidate.name)}</h3><span>${escapeHTML(candidate.year)}</span></div></div><p>${escapeHTML(candidate.bio)}</p><div class="interest-tags">${candidate.interests.map((interest) => `<span>${escapeHTML(interest)}</span>`).join("")}</div><button class="candidate-contact" data-contact="${escapeHTML(candidate.initials)}">View student preview ↗</button></article>`).join("");
-const locations = [...new Set(opportunities.map((item) => item.location))].sort();
-document.querySelector("#location-filter").insertAdjacentHTML("beforeend", locations.map((location) => `<option value="${escapeHTML(location)}">${escapeHTML(location)}</option>`).join(""));
+renderLocationOptions();
 updateDashboard();
 updateSimulator();
