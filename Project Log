@@ -1,0 +1,70 @@
+Scarlett Malcolm 
+TradeConnect 
+https://scarlettmalcolm.github.io/trade-connect-/?utm_source
+
+https://super-umbrella-xr4564q67qvwfv9rg.github.dev/
+
+Ai tools used: GitHub Copilot and ChatGPT 
+
+Session 1 - November 27 – Driver: Scarlett 
+-Goal for this session: Build a website to connect university student with local skilled trades businesses.
+-Key prompts we gave Copilot:
+1. Build a professional, interactive website called TradeConnect that connects university students with local skilled trades businesses. Students should be able to browse, filter, save and apply for simulated job shadowing, mentorship and hands-on learning opportunities. Employers should be able to post opportunities and browse fictional student candidates.
+2. Include a homepage, opportunity marketplace, student dashboard, employer dashboard and an interactive network effects simulator demonstrating how more students and employers increase the potential value of the platform.
+3. Use navy blue, cream and muted gold for a professional appearance. Use only HTML, CSS and vanilla JavaScript, with no external libraries or frameworks. Make the website mobile-friendly, use fictional data, and include a student prototype disclaimer in the footer. Do not include real login or payment forms.
+- what worked: initial website, dashboards, marketplace and network effects simulator worked with copilot. 
+- what broke, how we fixed it: the external fonts, incorrect locations and images were identified. So, we provided more specific prompts to correct them. 
+-committed: yes – Created initial Trade Connect website and updated startup information
+
+Session 2 – November 27 – Driver Scarlett 
+Goal for this session: Redesigned website with a new colour palette and improved visual consistency 
+-Key prompts we gave Copilot: 
+Redesign the existing TradeConnect website with a sophisticated, modern Ocean Luxury aesthetic. I want the website to feel premium, professional, clean and visually engaging.
+Deep Ocean Blue: #0B263D, Ocean Teal: #167D8D, Seafoam Green: #76C7B7, Pale Mint: #DFF5EE, Pearl White: #F8FCFB, Deep Slate: #243D47
+Apply the following design changes throughout the entire website: Deep ocean blue navigation bar, hero section and footer, Subtle ocean blue and teal gradients, Seafoam green accent buttons and highlights, Pale mint section backgrounds, Pearl white opportunity cards and dashboard panels, Elegant typography using system fonts, Subtle shadows, rounded corners and generous spacing, Smooth hover effects and subtle transitions, Minimalist ocean-inspired decorative elements using CSS or original SVG illustrations, Consistent styling across the marketplace, student dashboard, employer dashboard and network effects simulator, Strong text contrast for accessibility and readability.
+Make the website look like a professionally developed startup platform rather than a basic student template. Avoid excessive decorations or anything that makes it look like a beach or tourism website.
+Preserve all existing content, interactive features, functionality and mobile responsiveness. Do not introduce external fonts, libraries, CDN links or dependencies. Keep the required student prototype disclaimer in the footer.
+What worked: successfully redesigned the website with a consistent ocean luxury colour scheme and a more professional appearance. 
+What broke and how we fixed it: Some old colour values and duplicate CSS rules stayed the same. We experienced a few Git merge conflicts, so we then used Copilot to resolve them but keep the design. 
+Committed: yes – redesigned website with Ocean Luxury colour palette and improved visual consistency. 
+
+
+
+
+
+Session 3 – November 27 – Driver: Scarlett 
+Key prompt: 
+Resolve all existing Git merge conflicts in app.js, data.js and styles.css.
+Preserve my Ocean Luxury colour scheme, including deep ocean blue, teal, seafoam green and pale mint, while also preserving my partner's functionality improvements, Canadian opportunity locations and removal of external dependencies.
+Carefully combine both versions without losing any working features. Review the automatically merged files as well. Remove all Git conflict markers and check JavaScript syntax.
+Do not discard either person's work, reset the repository, force push or commit automatically. Tell me when all conflicts are resolved and the files are ready to commit.
+Goal for this session: Fix Git merge conflicts while keeping the colour design and both sets of website improvements. 
+What worked: successfully combined the conflicting files without losing the existing work we had. 
+What broke and how we fixed it: Both my partner and I were editing the same files before we synchronized it, so we used Copilot to go back and resolve those then committed and synced the changes. 
+Committed: yes – Resolved Git merge conflicts and preserved website functionality.
+
+Session 4 – November 27 – Driver Scarlett 
+Key prompts:  Fix the three non-functional arrows in the "Not sure where to start?" section of the Student Hub. Make the entire row clickable for each of the following:
+1. "Choose an opportunity" — Navigate to the opportunity marketplace so students can browse available experiences.
+2. "Send a note" — Open the simulated application process for a selected opportunity. If no opportunity has been selected, direct the student to choose one first.
+3. "See where it takes you" — Navigate to the Practice Applications section of the Student Hub so students can review their submitted applications and next steps.
+Add subtle hover effects, visible keyboard focus and a pointer cursor so users know these rows are interactive. Also verify that the "Take the first step," "Browse all" and "Review" buttons work correctly.
+Goal for this session: Fix the arrows in “Not sure where to start yet” to be accessible and improve the user experience 
+What worked: All three arrows were fixed and clickable and lead somewhere on the website 
+What broke and how we fixed it: All three arrows redirected to the marketplace. We then created a prompt for Copilot to be more specific to assign each arrow with the correct destination on the website. 
+Committed: Yes – Fixed Student hub navigation arrows and improved interactive usability. 
+ 
+Date 	What went wrong	What we tried 	What finally fixed it 
+November 27 	The external fonts, incorrect locations and images were identified.	Asked Copilot with specific instructions to help change what was wrong 	Copilot corrected the fonts and updated the Nova Scotia locations
+November 27 	Some old colour values and duplicate CSS rules stayed the same.	Asked Copilot to resolve them but keep the designed 	We asked to change the colour of the website but keep the layout 
+November 27 	Both my partner and I were editing the same files before we synchronized it	Used Copilot to go back and resolve the conflicting changes 	We resolved the merge conflict, then committed and synchronized the changes. 
+November 27 	All three arrows redirected to the marketplace	Asked Copilot to make each arrow go to the proper part of the website 	Created a prompt for Copilot to be more specific to assign each arrow with the correct destination
+
+
+Feature we faked or skipped 	Why a real company would need it 	How hard/Expensive 
+Real student accounts 	Students need a secure account and applications 	It would be somewhat difficult as it calls for authentication service 
+Shared database 	Students and employers need to access updated information across different devices 	Medium/high requires a hosted database and ongoing maintenance
+Payment processing 	Would need a secure payment system to collect employer subscription fees and generate revenue 	Medium - A third-party payment processor would require integration on going transaction fees. 
+Real user accounts and passwords 	Students and employers would need secure accounts to manage their profiles, applications and opportunity listings 	Medium – an authentication service would reduce development costs but require ongoing fees. 
+Employer verification	Need to verify skilled trades businesses to ensure opportunities are legitimate and provide a safe working environment for students 	High- requires background checks, manual verification and dedicated staff, creating ongoing operational costs. 
+
