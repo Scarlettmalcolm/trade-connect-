@@ -1,0 +1,76 @@
+AI tools used: GitHub, Copilot and ChatGPt
+Session 1 --  Nov 27 -- driver: Allison
+- Goal for this session: Improve TradeConnect's functionality and responsiveness while preserving its existing design.
+-  Key Prompts we gave Copilot:  Review and improve the existing TradeConnect website without changing its overall design or removing working functionality.
+Make the following corrections:
+	1	Remove all external Google Fonts links, CDN links and external dependencies. Use similar system fonts instead.
+	2	Replace all externally hosted Unsplash images with locally stored original SVG illustrations or CSS illustrations that work without an internet connection to third-party services.
+	3	Change fictional opportunity locations from Maine, USA, to communities in Nova Scotia, Canada, including Antigonish, New Glasgow, Truro and Halifax. Update the location filters accordingly.
+	4	Remove the personal name field from practice applications. Use a fictional student profile and simulated application instead. Do not collect personal information.
+	5	Add the Network Simulator to the main navigation so visitors can easily find it.
+	6	Update the footer year to 2026 and preserve the student prototype disclaimer.
+	7	Check that opportunity searches, filters, saved opportunities, practice applications, employer postings and network effect sliders work correctly.
+	8	Ensure the website remains responsive on phones and laptops.
+- What worked: The website improvements helped make TradeConnect more organized, user-friendly and functional while maintaining its original design.
+- What broke: The changes did not merge properly when combining our work. This caused issues with integrating the updated website files, so my partner had to fix the merge to make sure everything worked together correctly.
+- Committed? Yes –  “Removed external dependencies and improved prototype usability”
+Session 2 – Nov 27 – driver: Allison
+
+-	Goal for this session: Check TradeConnect for remaining issues after the merge conflict and ensure all features work correctly without changing the existing design.
+-	Key Prompts we gave: 
+o	Perform a final technical audit of the TradeConnect website following the recent Git merge conflict. Check for broken buttons, navigation links, duplicate code, JavaScript errors, mobile responsiveness issues, external dependencies and inconsistent colors.
+o	Verify that the marketplace, student dashboard, employer dashboard and network effects simulator remain functional.
+o	Do not change any files yet. Provide a list of issues found, recommended solutions and features that require manual testing. Preserve the Ocean Luxury aesthetic.
+-	What worked: The website audit helped identify potential issues, confirmed the main features to test, and provided recommendations for improving TradeConnect while keeping its existing design
+-	What broke, and how we fixed it: There was nothing broken on this one since it was only checking the website for any possible issues and giving recommendations.
+-	Committed? Yes – “Refined CSS, improved data validation and responsive navigation.
+
+
+Session 3 – Nov 27 – driver: Allison
+
+-	Goal for this session: Fix the identified CSS, saved-data and navigation issues while preserving TradeConnect’s existing design and functionality.
+-	Key prompts we gave Copilot:
+o	Implement the three improvements identified in your technical audit.
+1.	Consolidate duplicate CSS rules and responsive selectors. Replace leftover warm color values with the Ocean Luxury color palette while preserving the current website appearance.
+2.	Improve local Storage validation in app.js. Check that saved data has the expected structure before using it. Handle malformed, missing or outdated data gracefully without causing the website to crash or unnecessarily deleting valid saved data.
+3.	Improve responsive navigation between 761px and 900px. Ensure navigation links do not overlap, become crowded or cause horizontal scrolling. Use a collapsible navigation menu where necessary.
+Preserve all existing marketplace functionality, student and employer dashboards, network effects simulator and Ocean Luxury styling. Do not introduce external libraries, dependencies or build tools. Keep the student prototype disclaimer. After implementing the improvements, check JavaScript syntax and summarize the changes you made and any remaining issues requiring manual testing.
+-	What worked: The CSS was cleaned up, saved-data validation was improved, and tablet navigation was adjusted while preserving the Ocean Luxury design and existing features.
+-	What broke, and how we fixed it? Some CSS rules were duplicated, saved data lacked proper validation, and tablet navigation was crowded. We fixed these by consolidating the CSS, adding saved-data validation, and adjusting the navigation to prevent overlapping.
+-	Committed? Yes –  “Improved student hub navigation to support distinct user journey steps.
+
+
+Session 4 – Nov 27 – driver: Allison
+
+-	Goal for this session: Fix the Student Hub navigation so each interactive row leads to its correct section while preserving the existing design and functionality.
+-	Key prompts we gave Copilot:
+o	Improve the navigation functionality of the three interactive rows in the "Not sure where to start?" section of the Student Hub.
+Currently, the arrows redirect users to the opportunity marketplace. Each row should serve a distinct purpose:
+	•	Choose an opportunity: Navigate to the opportunity marketplace. Keep the existing functionality.
+	•	Send a note: Open the practice application for a selected opportunity. If no opportunity has been selected, guide the user to select one from the marketplace first.
+	•	See where it takes you: Navigate directly to the Practice Applications section of the Student Hub, where users can review their submitted applications. If there are no applications, display a helpful empty-state message.
+o	Preserve the existing Ocean Luxury color scheme, layout and all other website functionality. Test each navigation action and ensure it works on both desktop and mobile devices.
+-	What worked: The three navigation rows were updated to lead to their correct destinations, making the Student Hub easier to use while maintaining the existing design.
+-	What broke and how did we fix it? There were no problems during this session.
+-	Committed? Yes – "Improved Student Hub navigation to support distinct user journey steps.
+
+
+
+Things that broke:
+Date 	What went wrong	What we tried	What finally fixed it
+Nov. 27	External fonts, incorrect locations and externally hosted images were still being used.	Provided Copilot with more specific prompts explaining the required changes.	Copilot corrected the fonts, updated the Nova Scotia locations and replaced the external images.
+Nov. 27	My partner and I were editing the same files before synchronizing our work, causing a Git merge conflict.	Used Copilot to go back and resolve the conflicting changes.	We resolved the merge conflict, then committed and synchronized the changes.
+Nov. 27	Duplicate CSS rules, insufficient saved-data validation and crowded tablet navigation were identified.	Completed a technical audit and provided Copilot with specific instructions.		Consolidated CSS, added local storage validation and adjusted responsive navigation.
+Nov. 27	All three Student Hub navigation arrows originally redirected users to the opportunity marketplace.	Provided Copilot with instructions to give each row a different purpose.	Updated the links to lead to the marketplace, practice application and submitted applications section.
+
+What a real version would need:
+Features we faked or skipped	Why a real company would need it	How hard/expensive?
+Real student accounts	Students need secure accounts to manage their profiles and applications	Medium: It would be semi difficult because it requires an authentication service and developer support
+Shared Database	Students and employers need to access updated information across different devices, companies, and schools.	Medium- High: It would be challenging due to the ongoing maintenance to keep it updated, and it requires a hosted database
+Verified employer accounts	Businesses need to create accounts and confirm the legitimacy before posting opportunities.	Medium. This feature requires verification procedures and account management
+Real opportunity applications	Students need to submit applications directly to employers.	Medium: It requires application forms, database storage and notifications.
+Secure personal information	Student and employer information must be protected from unauthorized access.		High: requires security measures, privacy policies and ongoing monitoring.
+Real-time notifications	Students and employers need updates about applications and new opportunities.	Medium: requires notification services and additional development.
+
+
+
